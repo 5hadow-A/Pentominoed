@@ -2,7 +2,13 @@
 
 ## JLine
 
-Pentominoed uses **JLine 3.30.6**, a Java library for handling console input.
+Pentominoed uses the following modules from the JLine project:
+
+- `org.jline:jline-native:3.30.6`
+- `org.jline:jline-terminal:3.30.6`
+- `org.jline:jline-terminal-jni:3.30.6`
+
+JLine is a Java library for handling console input and terminal operations.
 
 Project: https://github.com/jline/jline3
 
