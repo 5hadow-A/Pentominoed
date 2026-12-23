@@ -126,8 +126,7 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         run: |
-          jpackage --type app-image --name Pentominoed --input package-input --main-jar Pentominoed.jar --main-class PENTOMINO_V001.HomeScreen --java-options "--enable-native-access=ALL-UNNAMED" --dest dist
-
+          jpackage --type app-image --name Pentominoed --input package-input --main-jar Pentominoed.jar --main-class PENTOMINO_V001.HomeScreen --mac-package-identifier "io.github.fivehadowa.pentominoed" --java-options "--enable-native-access=ALL-UNNAMED" --dest dist
           cat > dist/Pentominoed.command <<'EOF'
           #!/bin/bash
           HERE="$(cd -- "$(dirname -- "$0")" && pwd)"
