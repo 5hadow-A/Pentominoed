@@ -12,6 +12,8 @@ build/
 
 sources.txt
 
+/target/
+
 *.zip
 bug_report.txt
 

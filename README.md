@@ -38,16 +38,16 @@ Remappable controls are planned for a future version ☺!*
 
 # SCORING SYSTEM
 
-| Action                          |      Points       |
-|:--------------------------------|:-----------------:|
-| Clearing 1 line                 |       +100        |
-| Clearing 2 lines simultaneously |       +200        |
-| Clearing 3 lines simultaneously |       +300        |
-| Clearing 4 lines simultaneously |       +400        |
-| Clearing 5 lines simultaneously |       +500        |
-| Soft Drop                       |    +1 per row     |
-| Hard Drop                       |    +2 per row     |
-| Consecutive Line Clears         | +50 x Combo Count |
+| Action                          |         Points          |
+|:--------------------------------|:-----------------------:|
+| Clearing 1 line                 |          +100           |
+| Clearing 2 lines simultaneously |          +200           |
+| Clearing 3 lines simultaneously |          +300           |
+| Clearing 4 lines simultaneously |          +400           |
+| Clearing 5 lines simultaneously |          +500           |
+| Soft Drop                       |       +1 per row        |
+| Hard Drop                       |       +2 per row        |
+| Consecutive Line Clears         | +50 x (Combo Count - 1) |
 
 > [!NOTE]
 > **Game Over:** Filling the board to the top ends the game.
@@ -74,6 +74,13 @@ Don't have a JDK installed? No worries.
 Get one here: [Eclipse Temurin JDK Downloads](https://adoptium.net/temurin/releases/)
 
 Make sure you download a **JDK**, not just a JRE.
+
+> **Fullscreen Note:** Pentominoed attempts to enter fullscreen automatically. If it doesn't switch to fullscreen on startup, you can do it manually:
+> - **Windows:** Press `F11` (Windows Terminal) or `Alt + Enter` (some console hosts).
+> - **macOS:** Press `Control + Command + F`.
+> - **Linux:** Press `F11` (supported by many terminal emulators).
+>
+> Note: Fullscreen shortcuts may vary depending on your terminal application.
 
 ### Windows
 
@@ -147,6 +154,7 @@ and somehow make them fit.
 - **Line Clearing:** Animated column-by-column clearing.
 - **Piece Queue:** Preview of upcoming pieces.
 - **Scoring:** Points for line clears, soft drops and hard drops.
+- **Difficulty Selection:** 10 selectable gravity levels.
 
 # ABOUT THE PROJECT
 

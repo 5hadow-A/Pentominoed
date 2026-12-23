@@ -4,17 +4,35 @@ public class HomeScreen {
     public static void main(String[] args) {
 
         //tbh this is the only thing i googled and i guess this counts as a dependency :(
+        String os = System.getProperty("os.name").toLowerCase();
         try {
             java.awt.Robot robot = new java.awt.Robot();
             robot.delay(250);
-            robot.keyPress(java.awt.event.KeyEvent.VK_ALT);
-            robot.keyPress(java.awt.event.KeyEvent.VK_ENTER);
-            robot.keyRelease(java.awt.event.KeyEvent.VK_ENTER);
-            robot.keyRelease(java.awt.event.KeyEvent.VK_ALT);
+
+            if (os.contains("win")) {
+                // Windows: Alt + Enter
+                robot.keyPress(java.awt.event.KeyEvent.VK_ALT);
+                robot.keyPress(java.awt.event.KeyEvent.VK_ENTER);
+                robot.keyRelease(java.awt.event.KeyEvent.VK_ENTER);
+                robot.keyRelease(java.awt.event.KeyEvent.VK_ALT);
+            } else if (os.contains("mac")) {
+                // macOS: Control + Command + F
+                robot.keyPress(java.awt.event.KeyEvent.VK_CONTROL);
+                robot.keyPress(java.awt.event.KeyEvent.VK_META);
+                robot.keyPress(java.awt.event.KeyEvent.VK_F);
+                robot.keyRelease(java.awt.event.KeyEvent.VK_F);
+                robot.keyRelease(java.awt.event.KeyEvent.VK_META);
+                robot.keyRelease(java.awt.event.KeyEvent.VK_CONTROL);
+            } else if (os.contains("nix") || os.contains("nux") || os.contains("aix")) {
+                // Linux: F11
+                robot.keyPress(java.awt.event.KeyEvent.VK_F11);
+                robot.keyRelease(java.awt.event.KeyEvent.VK_F11);
+            }
+
             robot.delay(250);
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception ignored) {
         }
+
         // gotta give u guys a full screen,
         // or i will have to hear complaints about gameplay experience
 
