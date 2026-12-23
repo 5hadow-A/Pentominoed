@@ -566,9 +566,9 @@ public class Final {
                 }
 
 
-/*   I really have no idea what I was doing while writing this dogshit, written every here and there, for literally 5 days[Exams were there :)].
-    After all this shit, 23 lines of code written above, remove every single bug in dropping collisions.
-    Sorry for being dumb enough to dump such shit here and not even removing it. But by commenting it out, whenever I
+/*   I really have no idea what I was doing while writing this absolute piece of garbage, written every here and there, for literally 5 days[Exams were there :)].
+    After all this crap, 23 lines of code written above, remove every single bug in dropping collisions.
+    Sorry for being dumb enough to dump such mess here and not even removing it. But by commenting it out, whenever I
     see this, I will surely recall this moment and will try to think differently to solve any mistake... XD
     */
 
