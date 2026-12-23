@@ -175,11 +175,8 @@ pieces fall, rotate, move, settle, and occasionally disappear when you complete 
 
 That was pretty much the extent of my knowledge.
 
-I initially wanted to make a simple falling-block game,  
-but I didn't want another ordinary clone sitting among all my  
-project folders.  
-So I decided to replace the traditional four-cell pieces  
-with five-cell pentominoes.
+I initially wanted to make a simple falling-block game, but I didn't want another ordinary clone sitting among all my project folders.  
+So I decided to replace the traditional four-cell pieces with five-cell pentominoes.
 
 Also, I kept external dependencies to just 1 (JLine). I could've used Swing and finished this in a day, but I wanted to know what Alexey Pajitnov went through while making this. Everything else uses standard Java, even ArrayDeque. Yeah, I could've written my own queue from scratch, but I was coding this during my Mid-Semester exams :)
 
