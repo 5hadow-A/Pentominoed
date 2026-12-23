@@ -206,3 +206,7 @@ testing, debugging, and an unhealthy relationship
 with collision detection.
 
 The result was Pentominoed.
+
+---
+#### Third-Party Licenses
+Pentominoed uses [JLine](https://github.com/jline/jline3), licensed under BSD 3-Clause. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
