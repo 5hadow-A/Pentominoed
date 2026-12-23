@@ -38,16 +38,19 @@ Remappable controls are planned for a future version ☺!*
 
 # SCORING SYSTEM
 
-| Action                          |   Points    |
-|:--------------------------------|:-----------:|
-| Clearing 1 line                 |    +100     |
-| Clearing 2 lines simultaneously |    +200     |
-| Clearing 3 lines simultaneously |    +300     |
-| Clearing 4 lines simultaneously |    +400     |
-| Clearing 5 lines simultaneously |    +500     |
-| Soft Drop                       | +1 per row  |
-| Hard Drop                       | +2 per row  |
-| Consecutive Line Clears         | Combo Bonus |
+| Action                          |      Points       |
+|:--------------------------------|:-----------------:|
+| Clearing 1 line                 |       +100        |
+| Clearing 2 lines simultaneously |       +200        |
+| Clearing 3 lines simultaneously |       +300        |
+| Clearing 4 lines simultaneously |       +400        |
+| Clearing 5 lines simultaneously |       +500        |
+| Soft Drop                       |    +1 per row     |
+| Hard Drop                       |    +2 per row     |
+| Consecutive Line Clears         | +50 x Combo Count |
+
+> [!NOTE]
+> **Game Over:** Filling the board to the top ends the game.
 
 ---
 
