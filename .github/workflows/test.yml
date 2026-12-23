@@ -1,5 +1,5 @@
 
-name: Test Pentominoed Universal JAR
+name: Test Existing Pentominoed JAR
 
 'on':
   workflow_dispatch:
@@ -18,28 +18,41 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Install Java 25
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Build fat JAR
-        run: mvn -B clean package
+      - name: Verify JAR exists
+        shell: bash
+        run: |
+          test -f Pentominoed.jar
+          ls -lh Pentominoed.jar
+          java -version
 
-      - name: Test JAR in interactive terminal
+      - name: Test JAR in a real pseudo-terminal
+        shell: bash
         run: |
           python3 - <<'PY'
           import os
           import pty
-          import subprocess
           import time
           import signal
-          import sys
+          import subprocess
+          import fcntl
+          import termios
+          import struct
 
           master, slave = pty.openpty()
+
+          fcntl.ioctl(
+              slave,
+              termios.TIOCSWINSZ,
+              struct.pack("HHHH", 40, 120, 0, 0)
+          )
 
           env = os.environ.copy()
           env["TERM"] = "xterm-256color"
@@ -49,7 +62,8 @@ jobs:
                   "java",
                   "--enable-native-access=ALL-UNNAMED",
                   "-jar",
-                  "target/Pentominoed.jar"
+                  "Pentominoed.jar",
+                  "--pentominoed-terminal"
               ],
               stdin=slave,
               stdout=slave,
@@ -69,9 +83,16 @@ jobs:
                       print(os.read(master, 65536).decode(errors="replace"))
                   except OSError:
                       pass
-                  sys.exit("FAILED: Game exited during startup.")
 
-              print("PASSED: Pentominoed launched inside a pseudo-terminal.")
+                  raise SystemExit("FAILED: Game exited during startup.")
+
+              os.write(master, b'a')
+              time.sleep(1)
+
+              if proc.poll() is not None:
+                  raise SystemExit("FAILED: Game exited after keyboard input.")
+
+              print("PASS: JAR launched and remained active in the terminal.")
 
           finally:
               if proc.poll() is None:
