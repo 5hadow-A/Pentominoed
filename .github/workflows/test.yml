@@ -1,0 +1,82 @@
+
+name: Test Pentominoed Universal JAR
+
+'on':
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-15-intel
+          - macos-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build fat JAR
+        run: mvn -B clean package
+
+      - name: Test JAR in interactive terminal
+        run: |
+          python3 - <<'PY'
+          import os
+          import pty
+          import subprocess
+          import time
+          import signal
+          import sys
+
+          master, slave = pty.openpty()
+
+          env = os.environ.copy()
+          env["TERM"] = "xterm-256color"
+
+          proc = subprocess.Popen(
+              [
+                  "java",
+                  "--enable-native-access=ALL-UNNAMED",
+                  "-jar",
+                  "target/Pentominoed.jar"
+              ],
+              stdin=slave,
+              stdout=slave,
+              stderr=slave,
+              env=env,
+              start_new_session=True
+          )
+
+          os.close(slave)
+
+          try:
+              time.sleep(5)
+
+              if proc.poll() is not None:
+                  os.set_blocking(master, False)
+                  try:
+                      print(os.read(master, 65536).decode(errors="replace"))
+                  except OSError:
+                      pass
+                  sys.exit("FAILED: Game exited during startup.")
+
+              print("PASSED: Pentominoed launched inside a pseudo-terminal.")
+
+          finally:
+              if proc.poll() is None:
+                  os.killpg(proc.pid, signal.SIGTERM)
+                  proc.wait(timeout=5)
+
+              os.close(master)
+          PY
