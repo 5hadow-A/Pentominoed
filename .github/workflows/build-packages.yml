@@ -39,7 +39,7 @@ jobs:
           distribution: temurin
           java-version: '25'
 
-      # WINDOWS COMPILATION
+      # WINDOWS
       - name: Compile on Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -60,7 +60,7 @@ jobs:
 
           Copy-Item lib/*.jar -Destination package-input/
 
-      # LINUX AND MACOS COMPILATION
+      # LINUX AND MAC
       - name: Compile on Linux and macOS
         if: runner.os != 'Windows'
         shell: bash
@@ -80,7 +80,7 @@ jobs:
 
           cp lib/*.jar package-input/
 
-      # WINDOWS APP IMAGE
+      # WINDOWS IMG
       - name: Package Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -91,7 +91,7 @@ jobs:
 
           Compress-Archive -Path dist/Pentominoed -DestinationPath dist/Pentominoed-Windows-x64.zip -Force
 
-      # LINUX APP IMAGE AND TERMINAL LAUNCHER
+      # LINUX IMG & TERMINAL
       - name: Package Linux
         if: runner.os == 'Linux'
         shell: bash
@@ -121,7 +121,7 @@ jobs:
 
           tar -czf "dist/Pentominoed-linux-x64.tar.gz" -C dist Pentominoed Pentominoed.sh Pentominoed.desktop
 
-      # MACOS APP IMAGE AND TERMINAL LAUNCHER
+      # MAC IMG & TERMINAL
       - name: Package macOS
         if: runner.os == 'macOS'
         shell: bash
@@ -162,7 +162,7 @@ jobs:
           path: dist/Pentominoed-linux-x64.tar.gz
           if-no-files-found: error
 
-      # UPLOAD MACOS
+      # UPLOAD MAC
       - name: Upload macOS package
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v7

@@ -1,5 +1,5 @@
 
-name: Test Existing Pentominoed JAR
+name: Testing the existing Pentominoed.JAR
 
 'on':
   workflow_dispatch:
