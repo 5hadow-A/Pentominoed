@@ -195,7 +195,7 @@ Then, when I tried working from the top, I had to comment out 93 lines of code I
 In just 23 lines, I was able to achieve a 'No Error Gameplay'.  
 I was proud of myself and also furious with myself at the same time.
 
-Since I was working with only 8 pieces whereas there were like 12, I had to introduce something else. So I did.  
+Since I was working with only 8 pieces whereas there were like 18, I had to introduce something else. So I did.  
 It was Mirror System, which was nothing but just placing the mirror image of the piece instead of the original piece.
 
 It took a considerable amount of Java code,  
